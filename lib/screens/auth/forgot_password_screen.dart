@@ -3,6 +3,8 @@ import '../../../consts/app_colors.dart';
 import '../../../consts/validator.dart';
 import '../../../widgets/subtitle_text.dart';
 import '../../../widgets/title_text.dart';
+import 'package:provider/provider.dart';
+import '../../providers/auth_provider.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -21,16 +23,22 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  void _requestLink() {
+  Future<void> _requestLink() async {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
-    
+
     final email = _emailController.text.trim();
-    Navigator.pop(context);
-    ScaffoldMessenger.of(context).showSnackBar(
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+
+    final ok = await context.read<AuthProvider>().sendPasswordReset(email);
+    if (!ok) return;
+
+    navigator.pop();
+    messenger.showSnackBar(
       SnackBar(content: Text('Link za reset je poslat na $email')),
     );
-  }
+}
 
   @override
   Widget build(BuildContext context) {

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../consts/app_colors.dart';
 import '../../consts/app_routes.dart';
 import '../../consts/validator.dart';
+import 'package:provider/provider.dart';
+import '../../providers/auth_provider.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -27,18 +29,40 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    
-    Navigator.pushReplacementNamed(context, AppRoutes.home);
-  }
+    FocusScope.of(context).unfocus();
 
-  void _continueAsGuest() {
-    Navigator.pushReplacementNamed(context, AppRoutes.home);
-  }
+    final auth = context.read<AuthProvider>();
+    final success = _isLogin
+        ? await auth.login(
+            email: _emailController.text,
+            password: _passwordController.text,
+          )
+        : await auth.register(
+            username: _usernameController.text,
+            email: _emailController.text,
+            password: _passwordController.text,
+          );
+
+    if (!mounted) return;
+    if (success) {
+      Navigator.pushReplacementNamed(context, AppRoutes.home);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(auth.error ?? 'Greška')),
+      );
+    }
+}
+
+void _continueAsGuest() {
+  context.read<AuthProvider>().continueAsGuest();
+  Navigator.pushReplacementNamed(context, AppRoutes.home);
+}
 
   @override
   Widget build(BuildContext context) {
+    final isLoading = context.watch<AuthProvider>().isLoading;
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -96,9 +120,18 @@ class _AuthScreenState extends State<AuthScreen> {
                       ),
                     ),
                   const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: _submit,
-                    child: Text(_isLogin ? 'Prijavi se' : 'Registruj se'),
+                 ElevatedButton(
+                    onPressed: isLoading ? null : _submit,
+                    child: isLoading
+                        ? const SizedBox(
+                            height: 22,
+                            width: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: AppColors.background,
+                            ),
+                          )
+                        : Text(_isLogin ? 'Prijavi se' : 'Registruj se'),
                   ),
                   const SizedBox(height: 12),
                   TextButton(
