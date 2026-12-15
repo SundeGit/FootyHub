@@ -1,4 +1,6 @@
 class GameRules {
+  GameRules._();
+  
   static const List<int> levels = [1, 2, 3, 4, 5];
 
   static int pointsForLevel(int level)
