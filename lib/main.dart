@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:footy_hub/providers/quiz_provider.dart';
 import 'package:provider/provider.dart';
 import 'consts/app_routes.dart';
 import 'consts/app_theme.dart';
@@ -22,6 +23,7 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider(MockAuthService())),
+        ChangeNotifierProvider(create: (_) => QuizProvider()),
       ],
       child: MaterialApp(
         title: 'FootyHub',
