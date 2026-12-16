@@ -8,6 +8,8 @@ import '../../widgets/pyramid_board.dart';
 import '../../widgets/subtitle_text.dart';
 import 'dart:async';
 import '../../widgets/timer_bar.dart';
+import '../../consts/app_routes.dart';
+import '../../models/quiz_result.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -155,24 +157,17 @@ class _QuizScreenState extends State<QuizScreen> {
     _timer?.cancel();
     _pauseForLevelEnd = true;
     context.read<QuizProvider>().finishQuiz(_score);
-    await showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppColors.card,
-        title: const Text('Kraj kviza'),
-        content: Text('Osvojio si $_score / ${quiz.maxScore} poena.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('U redu'),
-          ),
-        ],
+
+    setState(() => _canLeave = true);
+    Navigator.pushReplacementNamed(
+      context,
+      AppRoutes.result,
+      arguments: QuizResult(
+        quiz: quiz,
+        correctAnswers: _correctAnswers,
+        score: _score,
       ),
     );
-    if (!mounted) return;
-    setState(() => _canLeave = true);
-    Navigator.pop(context);
   }
 
   Future<void> _confirmExit() async {
