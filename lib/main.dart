@@ -9,6 +9,7 @@ import 'screens/auth/auth_screen.dart';
 import 'screens/auth/forgot_password_screen.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/splash/splash_screen.dart';
+import 'screens/quiz/quiz_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -42,6 +43,8 @@ class MyApp extends StatelessWidget {
               );
             case AppRoutes.home:
               return MaterialPageRoute(builder: (_) => const HomeScreen());
+            case AppRoutes.quiz:
+              return MaterialPageRoute(builder: (_) => const QuizScreen());
             default:
               return MaterialPageRoute(builder: (_) => const SplashScreen());
           }

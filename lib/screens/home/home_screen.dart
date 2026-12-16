@@ -26,12 +26,15 @@ class HomeScreen extends StatelessWidget {
             icon: Icon( auth.isLoggedIn ? Icons.logout : Icons.account_circle),
             onPressed: () async {
               final navigator = Navigator.of(context);
-              
-              if (auth.isLoggedIn) {
-                await context.read<AuthProvider>().logout();
-              }
-              
+              final auth = context.read<AuthProvider>();
+              final wasLoggedIn = auth.isLoggedIn;
+
               navigator.pushReplacementNamed(AppRoutes.auth);
+              
+              if (wasLoggedIn) {
+                await Future.delayed(const Duration(milliseconds: 400));
+                await auth.logout();
+              }
             },
           ),
         ],
@@ -78,8 +81,7 @@ class HomeScreen extends StatelessWidget {
                     ElevatedButton(
                       onPressed: quizProvider.hasPlayedToday
                           ? null
-                          : () {
-                            },
+                          : () => Navigator.pushNamed(context, AppRoutes.quiz),
                       child: const Text('Igraj'),
                     ),
                   ],
