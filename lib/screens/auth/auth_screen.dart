@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+
 import '../../consts/app_colors.dart';
 import '../../consts/app_routes.dart';
 import '../../consts/validator.dart';
+
 import 'package:provider/provider.dart';
+
 import '../../providers/auth_provider.dart';
+import '../../providers/quiz_provider.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -47,18 +51,20 @@ class _AuthScreenState extends State<AuthScreen> {
 
     if (!mounted) return;
     if (success) {
+      await context.read<QuizProvider>().loadForUser(auth.user);
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, AppRoutes.home);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(auth.error ?? 'Greška')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(auth.error ?? 'Greška')));
     }
-}
+  }
 
-void _continueAsGuest() {
-  context.read<AuthProvider>().continueAsGuest();
-  Navigator.pushReplacementNamed(context, AppRoutes.home);
-}
+  void _continueAsGuest() {
+    context.read<AuthProvider>().continueAsGuest();
+    context.read<QuizProvider>().reset();
+    Navigator.pushReplacementNamed(context, AppRoutes.home);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,19 +79,26 @@ void _continueAsGuest() {
               autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 children: [
-                  const Icon(Icons.sports_soccer,
-                      size: 64, color: AppColors.primary),
+                  const Icon(
+                    Icons.sports_soccer,
+                    size: 64,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(height: 12),
                   Text(
                     _isLogin ? 'Dobrodošao nazad' : 'Napravi nalog',
                     style: const TextStyle(
-                        fontSize: 26, fontWeight: FontWeight.bold),
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 32),
                   if (!_isLogin) ...[
                     TextFormField(
                       controller: _usernameController,
-                      decoration: const InputDecoration(hintText: 'Korisničko ime'),
+                      decoration: const InputDecoration(
+                        hintText: 'Korisničko ime',
+                      ),
                       validator: MyValidators.usernameValidator,
                     ),
                     const SizedBox(height: 16),
@@ -104,7 +117,8 @@ void _continueAsGuest() {
                       hintText: 'Lozinka',
                       suffixIcon: IconButton(
                         icon: Icon(
-                            _obscure ? Icons.visibility_off : Icons.visibility),
+                          _obscure ? Icons.visibility_off : Icons.visibility,
+                        ),
                         onPressed: () => setState(() => _obscure = !_obscure),
                       ),
                     ),
@@ -115,12 +129,15 @@ void _continueAsGuest() {
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
-                        onPressed: () => Navigator.pushNamed(context, AppRoutes.forgotPassword),
+                        onPressed: () => Navigator.pushNamed(
+                          context,
+                          AppRoutes.forgotPassword,
+                        ),
                         child: const Text('Zaboravljena lozinka?'),
                       ),
                     ),
                   const SizedBox(height: 24),
-                 ElevatedButton(
+                  ElevatedButton(
                     onPressed: isLoading ? null : _submit,
                     child: isLoading
                         ? const SizedBox(
@@ -136,9 +153,11 @@ void _continueAsGuest() {
                   const SizedBox(height: 12),
                   TextButton(
                     onPressed: () => setState(() => _isLogin = !_isLogin),
-                    child: Text(_isLogin
-                        ? 'Nemaš nalog? Registruj se'
-                        : 'Već imaš nalog? Prijavi se'),
+                    child: Text(
+                      _isLogin
+                          ? 'Nemaš nalog? Registruj se'
+                          : 'Već imaš nalog? Prijavi se',
+                    ),
                   ),
                   const Divider(height: 32, color: AppColors.card),
                   TextButton(
@@ -151,7 +170,9 @@ void _continueAsGuest() {
                   const Text(
                     'Gost može da igra, ali se rezultat ne beleži.',
                     style: TextStyle(
-                        color: AppColors.textSecondary, fontSize: 12),
+                      color: AppColors.textSecondary,
+                      fontSize: 12,
+                    ),
                   ),
                 ],
               ),

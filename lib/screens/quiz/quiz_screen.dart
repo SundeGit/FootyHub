@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../consts/app_colors.dart';
 import '../../models/question.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/quiz_provider.dart';
 import '../../services/mock_data.dart';
 import '../../widgets/pyramid_board.dart';
@@ -156,7 +157,10 @@ class _QuizScreenState extends State<QuizScreen> {
   Future<void> _finish() async {
     _timer?.cancel();
     _pauseForLevelEnd = true;
-    context.read<QuizProvider>().finishQuiz(_score);
+    context.read<QuizProvider>().finishQuiz(
+      _score,
+      context.read<AuthProvider>().user,
+    );
 
     setState(() => _canLeave = true);
     Navigator.pushReplacementNamed(
@@ -193,7 +197,10 @@ class _QuizScreenState extends State<QuizScreen> {
     );
     if (leave != true || !mounted) return;
     _timer?.cancel();
-    context.read<QuizProvider>().finishQuiz(_score);
+    context.read<QuizProvider>().finishQuiz(
+      _score,
+      context.read<AuthProvider>().user,
+    );
     setState(() => _canLeave = true);
     Navigator.pop(context);
   }

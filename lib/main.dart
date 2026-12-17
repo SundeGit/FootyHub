@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:footy_hub/providers/quiz_provider.dart';
 import 'package:provider/provider.dart';
+
 import 'consts/app_routes.dart';
 import 'consts/app_theme.dart';
 import 'providers/auth_provider.dart';
@@ -12,6 +13,7 @@ import 'screens/splash/splash_screen.dart';
 import 'screens/quiz/quiz_screen.dart';
 import 'models/quiz_result.dart';
 import 'screens/result/result_screen.dart';
+import 'services/quiz_service.dart';
 
 void main() {
   runApp(const MyApp());
@@ -25,8 +27,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider<QuizService>(create: (_) => MockQuizService()),
         ChangeNotifierProvider(create: (_) => AuthProvider(MockAuthService())),
-        ChangeNotifierProvider(create: (_) => QuizProvider()),
+        ChangeNotifierProvider(
+          create: (context) => QuizProvider(context.read<QuizService>()),
+        ),
       ],
       child: MaterialApp(
         title: 'FootyHub',
@@ -49,7 +54,9 @@ class MyApp extends StatelessWidget {
               return MaterialPageRoute(builder: (_) => const QuizScreen());
             case AppRoutes.result:
               final result = settings.arguments as QuizResult;
-              return MaterialPageRoute(builder: (_) => ResultScreen(result: result));
+              return MaterialPageRoute(
+                builder: (_) => ResultScreen(result: result),
+              );
             default:
               return MaterialPageRoute(builder: (_) => const SplashScreen());
           }

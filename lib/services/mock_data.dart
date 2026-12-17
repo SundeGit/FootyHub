@@ -6,12 +6,10 @@ import '../models/score_entry.dart';
 class MockData {
   MockData._();
 
-  // ---------- KVIZ ----------
   static const Quiz todayQuiz = Quiz(
     id: 'quiz_001',
     date: '2026-12-14',
     questions: [
-      // Nivo 5: najlaksi
       Question(
         id: 'q1',
         level: 5,
@@ -30,7 +28,6 @@ class MockData {
           'Alvaro Morata',
         ],
       ),
-      // Nivo 4
       Question(
         id: 'q2',
         level: 4,
@@ -45,7 +42,6 @@ class MockData {
           'Jonathan Woodgate',
         ],
       ),
-      // Nivo 3
       Question(
         id: 'q3',
         level: 3,
@@ -60,7 +56,6 @@ class MockData {
           'Bernd Schuster',
         ],
       ),
-      // Nivo 2
       Question(
         id: 'q4',
         level: 2,
@@ -70,22 +65,19 @@ class MockData {
           'Luca Toni',
           'Mauro Icardi',
           'Gonzalo Higuain',
-          'Edin Dzeko'
+          'Edin Dzeko',
         ],
       ),
-      // Nivo 1: najtezi
       Question(
         id: 'q5',
         level: 1,
         prompt: 'Kineski igrac koji je igrao za Manchester United',
-        answers: [
-          'Dong Fangzhuo',
-        ],
+        answers: ['Dong Fangzhuo'],
       ),
     ],
   );
 
-static List<String> get allPlayers {
+  static List<String> get allPlayers {
     final fromQuiz = todayQuiz.questions.expand((q) => q.answers);
     final decoys = [
       'Lionel Messi',
@@ -105,7 +97,6 @@ static List<String> get allPlayers {
     return all;
   }
 
-  // ---------- KORISNICI ----------
   static const AppUser demoUser = AppUser(
     id: 'user_001',
     username: 'Marko',
@@ -119,15 +110,14 @@ static List<String> get allPlayers {
     isAdmin: true,
   );
 
-  // ---------- REZULTATI ZA LEADERBOARD ----------
   static const List<ScoreEntry> scores = [
-    ScoreEntry(userId: 'u1', username: 'Nikola', quizDate: '2026-12-14', points: 87),
-    ScoreEntry(userId: 'u2', username: 'Ana', quizDate: '2026-12-14', points: 72),
-    ScoreEntry(userId: 'u3', username: 'Stefan', quizDate: '2026-12-14', points: 55),
-    ScoreEntry(userId: 'u4', username: 'Jelena', quizDate: '2026-12-14', points: 44),
-    ScoreEntry(userId: 'u5', username: 'Marko', quizDate: '2026-12-14', points: 30),
-    ScoreEntry(userId: 'u1', username: 'Nikola', quizDate: '2026-12-13', points: 90),
-    ScoreEntry(userId: 'u2', username: 'Ana', quizDate: '2026-12-13', points: 65),
-    ScoreEntry(userId: 'u3', username: 'Stefan', quizDate: '2026-12-13', points: 80),
+    ScoreEntry(userId: 'u1', username: 'Nikola', quizId: 'quiz_001', points: 87),
+    ScoreEntry(userId: 'u2', username: 'Ana', quizId: 'quiz_001', points: 72),
+    ScoreEntry(userId: 'u3', username: 'Stefan', quizId: 'quiz_001', points: 55),
+    ScoreEntry(userId: 'u4', username: 'Jelena', quizId: 'quiz_001', points: 44),
+    ScoreEntry(userId: 'u5', username: 'Petar', quizId: 'quiz_001', points: 30),
+    ScoreEntry(userId: 'u1', username: 'Nikola', quizId: 'quiz_000', points: 90),
+    ScoreEntry(userId: 'u2', username: 'Ana', quizId: 'quiz_000', points: 65),
+    ScoreEntry(userId: 'u3', username: 'Stefan', quizId: 'quiz_000', points: 80),
   ];
 }
