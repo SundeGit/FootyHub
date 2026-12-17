@@ -8,7 +8,6 @@ import 'providers/auth_provider.dart';
 import 'services/auth_service.dart';
 import 'screens/auth/auth_screen.dart';
 import 'screens/auth/forgot_password_screen.dart';
-import 'screens/home/home_screen.dart';
 import 'screens/splash/splash_screen.dart';
 import 'screens/quiz/quiz_screen.dart';
 import 'models/quiz_result.dart';
@@ -16,6 +15,7 @@ import 'screens/result/result_screen.dart';
 import 'services/quiz_service.dart';
 import 'providers/leaderboard_provider.dart';
 import 'screens/leaderboard/leaderboard_screen.dart';
+import 'screens/main/main_shell.dart';
 
 void main() {
   runApp(const MyApp());
@@ -54,7 +54,7 @@ class MyApp extends StatelessWidget {
                 builder: (_) => const ForgotPasswordScreen(),
               );
             case AppRoutes.home:
-              return MaterialPageRoute(builder: (_) => const HomeScreen());
+              return MaterialPageRoute(builder: (_) => const MainShell());
             case AppRoutes.quiz:
               return MaterialPageRoute(builder: (_) => const QuizScreen());
             case AppRoutes.result:

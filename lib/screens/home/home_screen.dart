@@ -20,24 +20,6 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('FootyHub'),
-        actions: [
-          IconButton(
-            tooltip: auth.isLoggedIn ? 'Odjavi se' : 'Prijavi se',
-            icon: Icon(auth.isLoggedIn ? Icons.logout : Icons.account_circle),
-            onPressed: () async {
-              final navigator = Navigator.of(context);
-              final auth = context.read<AuthProvider>();
-              final wasLoggedIn = auth.isLoggedIn;
-
-              navigator.pushReplacementNamed(AppRoutes.auth);
-
-              if (wasLoggedIn) {
-                await Future.delayed(const Duration(milliseconds: 400));
-                await auth.logout();
-              }
-            },
-          ),
-        ],
       ),
       body: SafeArea(
         child: ListView(
@@ -85,21 +67,6 @@ class HomeScreen extends StatelessWidget {
                       child: const Text('Igraj'),
                     ),
                   ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: () =>
-                  Navigator.pushNamed(context, AppRoutes.leaderboard),
-              icon: const Icon(Icons.leaderboard),
-              label: const Text('Leaderboard'),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
