@@ -11,4 +11,6 @@ class AppColors {
   static const Color textSecondary = Color(0xFF9E9E9E);
   static const Color error = Color(0xFFFF4D4D);
   static const Color gold = Color(0xFFFFC83D);
+  static const Color silver = Color(0xFFC0C0C0);
+  static const Color bronze = Color(0xFFCD7F32);
 }

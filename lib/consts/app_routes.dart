@@ -7,4 +7,5 @@ class AppRoutes {
   static const String forgotPassword = '/forgot-password';
   static const String quiz = '/quiz';
   static const String result = '/result';
+  static const String leaderboard = '/leaderboard';
 }

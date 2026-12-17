@@ -23,14 +23,14 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: auth.isLoggedIn ? 'Odjavi se' : 'Prijavi se',
-            icon: Icon( auth.isLoggedIn ? Icons.logout : Icons.account_circle),
+            icon: Icon(auth.isLoggedIn ? Icons.logout : Icons.account_circle),
             onPressed: () async {
               final navigator = Navigator.of(context);
               final auth = context.read<AuthProvider>();
               final wasLoggedIn = auth.isLoggedIn;
 
               navigator.pushReplacementNamed(AppRoutes.auth);
-              
+
               if (wasLoggedIn) {
                 await Future.delayed(const Duration(milliseconds: 400));
                 await auth.logout();
@@ -88,11 +88,25 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: () =>
+                  Navigator.pushNamed(context, AppRoutes.leaderboard),
+              icon: const Icon(Icons.leaderboard),
+              label: const Text('Leaderboard'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                foregroundColor: AppColors.primary,
+                side: const BorderSide(color: AppColors.primary),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
             if (auth.isGuest) ...[
               const SizedBox(height: 16),
               const SubtitleText(
-                label:
-                    'Igraš kao gost. Tvoj rezultat se neće beležiti na leaderboardu.',
+                label: 'Igraš kao gost. Tvoj rezultat se neće beležiti na leaderboardu.',
               ),
             ],
           ],

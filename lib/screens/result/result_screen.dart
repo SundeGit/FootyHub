@@ -7,6 +7,7 @@ import '../../providers/auth_provider.dart';
 import '../../widgets/score_circle.dart';
 import '../../widgets/subtitle_text.dart';
 import '../../widgets/title_text.dart';
+import '../../consts/app_routes.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({super.key, required this.result});
@@ -47,7 +48,7 @@ class ResultScreen extends StatelessWidget {
               ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
-              onPressed: null,
+              onPressed: () => Navigator.pushNamed(context, AppRoutes.leaderboard),
               icon: const Icon(Icons.leaderboard),
               label: const Text('Leaderboard'),
             ),
@@ -118,8 +119,8 @@ class _LevelRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  '+$points',
-                  style: const TextStyle(
+                    '+$points',
+                    style: const TextStyle(
                     color: AppColors.gold,
                     fontWeight: FontWeight.bold,
                   ),

@@ -14,6 +14,8 @@ import 'screens/quiz/quiz_screen.dart';
 import 'models/quiz_result.dart';
 import 'screens/result/result_screen.dart';
 import 'services/quiz_service.dart';
+import 'providers/leaderboard_provider.dart';
+import 'screens/leaderboard/leaderboard_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -31,6 +33,9 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthProvider(MockAuthService())),
         ChangeNotifierProvider(
           create: (context) => QuizProvider(context.read<QuizService>()),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => LeaderboardProvider(context.read<QuizService>()),
         ),
       ],
       child: MaterialApp(
@@ -57,6 +62,8 @@ class MyApp extends StatelessWidget {
               return MaterialPageRoute(
                 builder: (_) => ResultScreen(result: result),
               );
+            case AppRoutes.leaderboard:
+              return MaterialPageRoute(builder: (_) => const LeaderboardScreen());
             default:
               return MaterialPageRoute(builder: (_) => const SplashScreen());
           }
