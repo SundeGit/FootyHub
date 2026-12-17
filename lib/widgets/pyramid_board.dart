@@ -11,7 +11,7 @@ class PyramidBoard extends StatelessWidget {
   });
 
   final Quiz quiz;
-  final List<List<String>> correctAnswers; // pogodjeni igraci po pitanju
+  final List<List<String>> correctAnswers;
   final int currentIndex;
 
   @override

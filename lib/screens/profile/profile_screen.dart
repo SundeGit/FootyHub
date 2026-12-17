@@ -85,6 +85,22 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 24),
+            if (auth.isAdmin) ...[
+              OutlinedButton.icon(
+                onPressed: () => Navigator.pushNamed(context, AppRoutes.admin),
+                icon: const Icon(Icons.admin_panel_settings),
+                label: const Text('Admin panel'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  foregroundColor: AppColors.gold,
+                  side: const BorderSide(color: AppColors.gold),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             ElevatedButton.icon(
               onPressed: () => _leave(context),
               icon: Icon(auth.isLoggedIn ? Icons.logout : Icons.login),

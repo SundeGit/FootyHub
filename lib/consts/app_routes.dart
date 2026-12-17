@@ -8,4 +8,6 @@ class AppRoutes {
   static const String quiz = '/quiz';
   static const String result = '/result';
   static const String leaderboard = '/leaderboard';
+  static const String admin = '/admin';
+  static const String adminQuizForm = '/admin/quiz-form';
 }

@@ -16,6 +16,8 @@ import 'services/quiz_service.dart';
 import 'providers/leaderboard_provider.dart';
 import 'screens/leaderboard/leaderboard_screen.dart';
 import 'screens/main/main_shell.dart';
+import 'screens/admin/admin_screen.dart'; 
+import 'screens/admin/admin_quiz_form_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -64,6 +66,14 @@ class MyApp extends StatelessWidget {
               );
             case AppRoutes.leaderboard:
               return MaterialPageRoute(builder: (_) => const LeaderboardScreen());
+            case AppRoutes.admin:
+              return MaterialPageRoute(
+                builder: (context) => context.read<AuthProvider>().isAdmin
+                    ? const AdminScreen()
+                    : const MainShell(),
+              );
+            case AppRoutes.adminQuizForm:
+              return MaterialPageRoute(builder: (_) => const AdminQuizFormScreen());
             default:
               return MaterialPageRoute(builder: (_) => const SplashScreen());
           }
